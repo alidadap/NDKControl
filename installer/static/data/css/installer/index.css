@@ -1,0 +1,234 @@
+.installer {
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    background: #15182B;
+    border: 1px solid #292D45;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px #00000040;
+}
+
+.icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    background: #7C3AED20;
+    color: #A78BFA;
+    font-size: 27px;
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: 25px;
+}
+
+.description {
+    color: #9299B5;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.sample-link {
+    color: #A78BFA;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sample-link:hover {
+    text-decoration: underline;
+}
+
+.upload-area {
+    padding: 30px 20px;
+    text-align: center;
+    border: 2px dashed #393D5C;
+    border-radius: 12px;
+    background: #090B1840;
+    transition: .2s;
+}
+
+.upload-area:hover {
+    border-color: #7C3AED;
+}
+
+.upload-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.upload-area p {
+    color: #9299B5;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.file-picker {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 8px;
+    background: #7C3AED;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.upload-btn:hover {
+    background: #6D28D9;
+}
+
+.file-picker input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-name {
+    margin-top: 15px;
+    color: #A78BFA;
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.install-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #16A34A;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.install-btn:hover {
+    background: #15803D;
+}
+
+.install-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.uninstaller {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #292D45;
+}
+
+.uninstaller-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.uninstaller-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #EF444420;
+    font-size: 20px;
+}
+
+.uninstaller-header h2 {
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.uninstaller-header p {
+    color: #9299B5;
+    font-size: 11px;
+    margin: 0;
+}
+
+.uninstaller-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.uninstaller-controls select {
+    flex: 1;
+    min-width: 0;
+    padding: 11px;
+    color: #F8FAFC;
+    background: #090B18;
+    border: 1px solid #292D45;
+    border-radius: 8px;
+    outline: none;
+}
+
+.uninstaller-controls select:focus {
+    border-color: #A78BFA;
+}
+
+.uninstaller-controls option {
+    background: #15182B;
+}
+
+.uninstall-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: #DC2626;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.uninstall-btn:hover {
+    background: #B91C1C;
+}
+
+.uninstall-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.empty-apps {
+    color: #9299B5;
+    font-size: 12px;
+    padding: 12px;
+    background: #090B1840;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.footer {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #292D45;
+    color: #656D89;
+    text-align: center;
+    font-size: 11px;
+}
+
+@media (max-width: 480px) {
+    .installer {
+        padding: 24px 18px;
+    }
+
+    .uninstaller-controls {
+        flex-direction: column;
+    }
+}

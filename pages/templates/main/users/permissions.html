@@ -1,0 +1,362 @@
+
+{% extends "main/base.html" %}
+
+{% block content %}
+
+<style>
+.permission-panel {
+    max-width: 650px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.permission-panel h2 {
+    margin-bottom: 22px;
+    color: var(--text);
+    font-size: 20px;
+}
+
+.section-title {
+    margin: 22px 0 14px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.user-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.user-fields label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user-fields input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+}
+
+.user-fields input:focus {
+    border-color: var(--primary-light);
+}
+
+#permissionList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+    margin-bottom: 22px;
+    padding: 0;
+
+    max-height: 130px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 6px;
+}
+
+/* Scrollbar */
+#permissionList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#permissionList::-webkit-scrollbar-track {
+    background: var(--bg);
+    border-radius: 10px;
+}
+
+#permissionList::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+#permissionList::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-light);
+}
+
+#permissionList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#permissionList li span {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.permission-add {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.permission-panel select {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 13px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.permission-panel select:focus {
+    border-color: var(--primary-light);
+}
+
+.permission-panel select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.permission-panel button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.add-btn {
+    color: white;
+    background: var(--primary);
+}
+
+.add-btn:hover {
+    background: #6D28D9;
+}
+
+.remove-btn {
+    color: #FCA5A5;
+    background: #EF444420;
+}
+
+.remove-btn:hover {
+    background: #EF444440;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 13px !important;
+    color: white;
+    background: #16A34A;
+    font-size: 14px;
+}
+
+.save-btn:hover {
+    background: #15803D;
+}
+
+.save-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .permission-panel {
+        padding: 16px;
+    }
+
+    .permission-add {
+        flex-direction: column;
+    }
+}
+</style>
+<center>
+
+    <div class="permission-panel">
+    
+        <h2>User Management</h2>
+    
+        <h3 class="section-title">Account Information</h3>
+    
+        <div class="user-fields">
+    
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                value="{{ user.name }}"
+                maxlength="50"
+                required
+            >
+    
+            <label for="password">New Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Leave empty to keep current password"
+                autocomplete="new-password"
+            >
+    
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm new password"
+                autocomplete="new-password"
+            >
+    
+        </div>
+    
+        <h3 class="section-title">Permissions</h3>
+    
+        <ul id="permissionList">
+            {% for perm in user.permissions %}
+            <li>
+                <span>{{ perm }}</span>
+    
+                <button
+                    type="button"
+                    class="remove-btn"
+                    onclick="removePermission(this)"
+                >
+                    Remove
+                </button>
+            </li>
+            {% endfor %}
+        </ul>
+    
+        <div class="permission-add">
+    
+            <select id="appSelector">
+                <option value="dashboard">dashboard</option>
+                <option value="users">users</option>
+    
+                {% for app in apps %}
+                <option value="{{ app }}">{{ app }}</option>
+                {% endfor %}
+            </select>
+    
+            <button
+                type="button"
+                class="add-btn"
+                onclick="addPermission()"
+            >
+                + Add Permission
+            </button>
+    
+        </div>
+    
+        <button
+            type="button"
+            class="save-btn"
+            id="saveButton"
+            onclick="savePermissions()"
+        >
+            Save Changes
+        </button>
+    
+    </div>
+</center>
+
+<script>
+
+function addPermission() {
+
+    const selector = document.getElementById("appSelector");
+    const permission = selector.value;
+    const list = document.getElementById("permissionList");
+
+    if (!permission) return;
+
+    const exists = [...list.querySelectorAll("span")]
+        .some(item => item.textContent.trim() === permission);
+
+    if (exists) return;
+
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+    span.textContent = permission;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "remove-btn";
+    button.textContent = "Remove";
+    button.onclick = () => removePermission(button);
+
+    li.append(span, button);
+    list.appendChild(li);
+}
+
+function removePermission(button) {
+    button.closest("li").remove();
+}
+
+async function savePermissions() {
+
+    const button = document.getElementById("saveButton");
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    const permissions = [
+        ...document.querySelectorAll("#permissionList li span")
+    ].map(item => item.textContent.trim());
+
+    if (!username) {
+        alert("Username is required!");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+
+        await fetch("/users/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}"
+            },
+            body: JSON.stringify({
+                id: "{{ user.id }}",
+                username: username,
+                password: password,
+                confirm_password: confirmPassword,
+                permissions: permissions
+            })
+        });
+
+    } catch (error) {
+        console.error(error);
+
+    } finally {
+        window.location.href = "/users";
+    }
+}
+
+
+</script>
+
+{% endblock content %}

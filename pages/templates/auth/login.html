@@ -1,0 +1,23 @@
+{% extends "auth/base.html" %}
+
+
+{% block content %}
+<form action="/login/" method="post">
+    <br>
+    
+    <center>
+        <h2>NDK Controler</h2>
+        <h3>login page</h3>
+    </center>
+    
+    <br>
+    
+    {% csrf_token %}
+    <input class="form-field" id="username" name="username" type="text" maxlength="50" placeholder="username" required>
+    <input class="form-field" id="password" name="password" type="password" placeholder="password" required>
+
+    <input type="submit" class="btn" >
+
+    <p>you don't have an account? <a href="/register"> click here</a> </p>
+</form>
+{% endblock content %}

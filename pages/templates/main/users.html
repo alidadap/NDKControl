@@ -1,0 +1,168 @@
+
+{% extends "main/base.html" %}
+
+{% block content %}
+
+<style>
+.users-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.users-header h2 {
+    color: var(--text);
+    font-size: 22px;
+}
+
+.users-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.add-user {
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    min-width: 500px;
+}
+
+.user-table th,
+.user-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 15px 16px;
+    text-align: center;
+}
+
+.user-table th {
+    color: var(--primary-light);
+    background: var(--surface-hover);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.user-table td {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.user-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.user-table tbody tr:hover td {
+    background: var(--surface-hover);
+}
+
+.permission-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.permission {
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: var(--primary-soft);
+    color: var(--primary-light);
+    font-size: 10px;
+}
+
+.edit-link {
+    color: var(--primary-light);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.edit-link:hover {
+    color: white;
+}
+
+.empty-state {
+    padding: 35px;
+    color: var(--muted) !important;
+    text-align: center;
+}
+</style>
+
+<div class="users-page">
+
+    <div class="users-header">
+        <div>
+            <h2>Users</h2>
+            <p>Manage system users and their permissions.</p>
+        </div>
+
+        <a href="/users/add" class="add-user">+ Add User</a>
+    </div>
+
+    <div class="table-container">
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Permissions</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.name }}</td>
+
+                    <td>
+                        <div class="permission-list">
+                            {% for permission in user.permissions %}
+                                <span class="permission">{{ permission }}</span>
+                            {% empty %}
+                                <span class="permission">No permissions</span>
+                            {% endfor %}
+                        </div>
+                    </td>
+
+                    <td>
+                        <a href="/users/edit={{ user.id }}" class="edit-link">
+                            Edit User
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="empty-state">
+                        No users found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock content %}

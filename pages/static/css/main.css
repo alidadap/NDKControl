@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #090B18;
+    --surface: #15182B;
+    --surface-hover: #1D213A;
+    --primary: #7C3AED;
+    --primary-light: #A78BFA;
+    --primary-soft: #7C3AED20;
+    --text: #F8FAFC;
+    --muted: #9299B5;
+    --border: #292D45;
+    --danger: #EF4444;
+
+    --header-height: 70px;
+    --sidebar-width: 250px;
+    --radius: 10px;
+    --transition: .2s ease;
+}
+
+/* Reset */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-rows: var(--header-height) 1fr 55px;
+
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background:
+    radial-gradient(ellipse at 10% 10%, #7c3aed35 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 90%, #4338ca30 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 50%, #2563eb10 0%, transparent 60%),
+    var(--bg);
+}
+
+/* Header */
+
+header {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 28px;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+}
+
+header a {
+    color: var(--primary-light);
+    text-decoration: none;
+    font-weight: 800;
+}
+
+header span {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* Sidebar */
+
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 24px 14px;
+
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+aside a {
+    display: flex;
+    align-items: center;
+
+    min-height: 42px;
+    padding: 0 13px;
+
+    color: var(--muted);
+    text-decoration: none;
+
+    border-radius: var(--radius);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+aside a:hover {
+    color: var(--text);
+    background: var(--surface-hover);
+}
+
+aside a:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+}
+
+aside a.active {
+    background: var(--primary-light);
+    color: white;
+    font-weight: 700;
+}
+
+/* Main */
+
+main {
+    min-width: 0;
+    padding: 30px;
+    overflow-x: auto;
+    overflow-y: auto;
+    height: calc(92vh - 60px);
+    box-sizing: border-box;
+    background:
+    radial-gradient(ellipse at 10% 10%, #7c3aed35 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 90%, #4338ca30 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 50%, #2563eb10 0%, transparent 60%),
+    var(--bg);
+}
+
+
+/* Footer */
+
+footer {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 25px;
+
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.progress {
+    width: 100%;
+    height: 8px;
+    margin-top: 15px;
+    background: var(--bg);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress div {
+    width: 0%;
+    height: 100%;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: width 0.5s ease;
+}
+
+
+
+/* Selection */
+
+::selection {
+    color: white;
+    background: var(--primary);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #343750;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    :root {
+        --sidebar-width: 190px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    header {
+        padding: 0 18px;
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: var(--header-height) auto 1fr 55px;
+    }
+
+    header {
+        grid-column: 1;
+    }
+
+    aside {
+        grid-column: 1;
+
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        padding: 10px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    aside a {
+        min-height: 36px;
+        padding: 0 10px;
+    }
+
+    main {
+        grid-column: 1;
+        padding: 16px;
+    }
+
+    footer {
+        grid-column: 1;
+    }
+}

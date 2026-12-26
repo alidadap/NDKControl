@@ -1,0 +1,143 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDKControler</title>
+
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    {% block head %}
+    
+    {% endblock head %}
+</head>
+<body>
+
+    <header>
+        NDKControler | {{ page }}
+    </header>
+
+    <aside>
+
+        <center >
+            <div style="display: flex; 
+            justify-content: center;
+            align-items: center;
+            border-radius: 100%;
+            background-color: var(--primary-light);
+            height: 3rem;
+            width: 3rem;">
+            <h3>{{ alpha }}</h3>
+        </div>
+        <h5>{{ name }}</h5>
+        </center>
+        {% if "users" in perm %}
+        <a href="/users" class="{% if request.path == '/users/' %}active{% endif %}">users</a>
+        {% endif %}
+        {% if "dashboard" in perm %}
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Dashboard</a>
+        
+        {% endif %}
+
+        <br>
+        <hr>
+        
+        <center>apps</center>
+        <div style="max-height: 15rem; overflow-y: auto; overflow-x: auto;">
+            {% for app in apps %}
+            {% if app in perm %}
+            <a href="/{{ app }}"
+               class="{% if request.path == '/'|add:app or request.path == '/'|add:app|add:'/' %}active{% endif %}">
+                {{ app }}
+            </a>
+            
+            {% endif %}
+            {% endfor %}
+
+        </div>
+        
+        <hr>
+        <br>
+
+        
+        {% if "users" in perm %}
+        <a href="/ndkcontrol-admin">db-admin</a>
+        {% endif %}
+        <a href="/logout/" style="color: var(--danger);">logout</a>
+        
+    </aside>
+
+    {% include "components/notif.html" %}
+    {% include "components/dialog.html" %}
+   
+        
+        <main id="content">
+            {% block content %}{% endblock content %}
+            
+        </main>
+ 
+    
+    <script>
+function getCookie(name) {
+    const cookies = document.cookie.split(";");
+
+    for (const cookie of cookies) {
+        const item = cookie.trim();
+
+        if (item.startsWith(name + "=")) {
+            return decodeURIComponent(item.substring(name.length + 1));
+        }
+    }
+
+    return null;
+}
+
+
+        async function getPage(app) {
+    try {
+        const response = await fetch(`/${app}/`, {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken")
+    },
+});
+
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const html = await response.text();
+
+        const content = document.querySelector("#content");
+
+        content.innerHTML = html;
+
+        const scripts = content.querySelectorAll("script");
+
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement("script");
+
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+
+            newScript.textContent = oldScript.textContent;
+
+            oldScript.replaceWith(newScript);
+        });
+
+    } catch (error) {
+        console.error("Page loading failed:", error);
+    }
+}
+
+    </script>
+    {% block script %}
+
+    {% endblock script %}
+
+    <footer> v1.0.0 </footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block head %}
+{% with 'data/css/'|add:page|add:'/index.css' as css_path %}
+<link rel="stylesheet" href="{% static css_path %}">
+{% endwith %}
+{% endblock head %}
+
+{% block content %}
+
+<div class="downloader-container">
+
+    <div class="downloader-header">
+        <div class="downloader-icon">↓</div>
+
+        <h1>App Downloader</h1>
+        <p>Download your applications as ZIP packages.</p>
+    </div>
+
+    <form class="downloader-form" id="downloader-form">
+
+        {% csrf_token %}
+
+        <label for="app-select">Select Application</label>
+
+        <select name="app" id="app-select" required>
+            <option value="" selected disabled>
+                Choose an application
+            </option>
+
+            {% for app in apps %}
+                <option value="{{ app }}">
+                    {{ app }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" id="download-btn">
+            <span>↓</span>
+            Download ZIP
+        </button>
+
+    </form>
+
+    <div class="downloader-footer">
+        {{ apps|length }} applications available
+    </div>
+
+</div>
+
+{% endblock content %}
+
+
+{% block script %}
+
+<script>
+
+const form = document.getElementById("downloader-form");
+const select = document.getElementById("app-select");
+const button = document.getElementById("download-btn");
+
+form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const app = select.value;
+
+    if (!app) return;
+
+    const originalContent = button.innerHTML;
+
+    button.disabled = true;
+    button.innerHTML = "Creating ZIP...";
+
+    try {
+
+        const response = await fetch("./download/", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": document.querySelector(
+                    "[name=csrfmiddlewaretoken]"
+                ).value
+            },
+
+            body: JSON.stringify({
+                selectApp: app
+            })
+        });
+
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || "Download failed");
+        }
+
+        const blob = await response.blob();
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = app.split("/").pop() + ".zip";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    } catch (error) {
+
+        alert(error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.innerHTML = originalContent;
+
+    }
+
+});
+
+</script>
+
+{% endblock script %}

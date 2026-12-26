@@ -1,0 +1,196 @@
+
+:root {
+    --bg: #100b1c;
+    --card: #1a1229;
+    --border: #342448;
+    --primary: #9333ea;
+    --primary-hover: #a855f7;
+    --text: #f5f0ff;
+    --muted: #a89bbd;
+}
+
+
+/* Container */
+
+.downloader-container {
+    width: min(460px, calc(100% - 40px));
+    margin: 80px auto;
+    padding: 35px;
+    box-sizing: border-box;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: 0 15px 50px #00000040;
+
+    color: var(--text);
+}
+
+/* Header */
+
+.downloader-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.downloader-icon {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    border-radius: 20px;
+
+    background: #9333ea20;
+    border: 1px solid #9333ea55;
+
+    color: #c084fc;
+    font-size: 38px;
+
+    box-shadow: 0 0 30px #9333ea20;
+}
+
+.downloader-header h1 {
+    margin: 0 0 12px;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    color: var(--text);
+}
+
+.downloader-header p {
+    margin: 0;
+
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Form */
+
+.downloader-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.downloader-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #d8c6f5;
+}
+
+/* Select */
+
+.downloader-form select {
+    width: 100%;
+    padding: 14px;
+
+    background: #120d20;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--text);
+    font-size: 14px;
+
+    outline: none;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.downloader-form select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #9333ea25;
+}
+
+.downloader-form select option {
+    background: #1a1229;
+    color: white;
+}
+
+/* Button */
+
+.downloader-form button {
+    width: 100%;
+    padding: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: 1px solid #a855f7;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #7e22ce,
+        #9333ea,
+        #a855f7
+    );
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px #9333ea30;
+
+    transition: 0.25s;
+}
+
+.downloader-form button:hover {
+    background: linear-gradient(
+        135deg,
+        #9333ea,
+        #a855f7
+    );
+
+    box-shadow: 0 7px 25px #9333ea55;
+    transform: translateY(-2px);
+}
+
+.downloader-form button:active {
+    transform: translateY(0);
+}
+
+.downloader-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.downloader-form button span {
+    font-size: 21px;
+}
+
+/* Footer */
+
+.downloader-footer {
+    margin-top: 25px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Responsive */
+
+@media (max-width: 500px) {
+    .downloader-container {
+        margin: 35px auto;
+        padding: 24px;
+    }
+}

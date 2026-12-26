@@ -1,0 +1,294 @@
+<style>
+.notif-overlay {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: none;
+    width: calc(100% - 32px);
+    max-width: 340px;
+    padding: 0;
+    background: transparent;
+    pointer-events: none;
+    animation: toastShow .25s ease;
+}
+
+.notif-notif {
+    position: relative;
+    width: 100%;
+    padding: 16px 18px 12px;
+    text-align: left;
+    background: #15182B;
+    border: 1px solid #343750;
+    border-radius: 12px;
+    notif-shadow: 0 8px 30px #0005;
+    pointer-events: auto;
+}
+
+@keyframes toastShow {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Types */
+
+.notif-notif[data-type="error"] { --alert-color: #EF4444; }
+.notif-notif[data-type="success"] { --alert-color: #22C55E; }
+.notif-notif[data-type="warning"] { --alert-color: #F59E0B; }
+.notif-notif[data-type="info"] { --alert-color: #3B82F6; }
+.notif-notif[data-type="question"] { --alert-color: #A78BFA; }
+
+.notif-notif[data-type] {
+    border-color: color-mix(in srgb, var(--alert-color) 40%, transparent);
+    border-left: 3px solid var(--alert-color);
+}
+
+/* Header */
+
+.notif-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 25px;
+}
+
+.notif-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--alert-color);
+    border-radius: 50%;
+    color: var(--alert-color);
+    background: color-mix(in srgb, var(--alert-color) 12%, transparent);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.notif-notif h3 {
+    margin: 0;
+    color: #F8FAFC;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Message */
+
+.notif-notif p {
+    margin: 10px 0 12px 40px;
+    color: #A5A9BD;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Close Button */
+
+.notif-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #9299B5;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.notif-close:hover {
+    background: #ffffff12;
+    color: white;
+}
+
+/* Countdown */
+
+.countdown {
+    margin: 0 0 8px 40px;
+    font-size: 11px;
+    color: #9299B5;
+}
+
+.countdown span {
+    color: var(--alert-color);
+    font-weight: 800;
+}
+
+#countdownTitle{
+    margin-left: 1em;
+}
+
+.title-top{
+    display: flex;
+    align-items: center;
+}
+
+/* Progress Bar */
+
+.countdown-progress {
+    width: 100%;
+    height: 3px;
+    background: #252941;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.countdown-progress-bar {
+    width: 100%;
+    height: 100%;
+    background: var(--alert-color);
+    transition: width 1s linear;
+    border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+    .notif-overlay {
+        right: 16px;
+        bottom: 16px;
+        width: calc(100% - 32px);
+    }
+}
+</style>
+
+
+
+<!-- Countdown Error -->
+
+<div class="notif-overlay" id="countdownnotif">
+
+    <div class="notif-notif" id="countdownContent"
+         data-type="{{ alert_type|default:'error' }}">
+        <div class="title-top">
+            <span class="notif-icon">!</span>
+    
+            <h3 id="countdownTitle">Error</h3>
+            
+        </div>
+
+        <p id="countdownMessage"></p>
+
+        <div class="countdown">
+            Closing in <span id="countdownNumber">5</span> seconds
+        </div>
+
+        <div class="countdown-progress">
+            <div class="countdown-progress-bar"
+                 id="countdownProgress"></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+let countdownTimer = null;
+
+const alertTypes = {
+    error: {
+        title: "Error",
+        icon: "!"
+    },
+    success: {
+        title: "Success",
+        icon: "✓"
+    },
+    warning: {
+
+        title: "Warning",
+        icon: "⚠"
+    },
+    info: {
+
+        title: "Information",
+        icon: "i"
+    },
+    question: {
+        title: "Question",
+        icon: "?"
+    }
+};
+
+function showCountdownError(
+    message,
+    seconds = 5,
+    type = "error"
+) {
+    clearInterval(countdownTimer);
+
+    const notif = document.getElementById("countdownnotif");
+    const content = document.getElementById("countdownContent");
+
+    const number = document.getElementById("countdownNumber");
+    const progress = document.getElementById("countdownProgress");
+
+    const config = alertTypes[type] || alertTypes.error;
+
+    content.dataset.type = type;
+
+    document.getElementById("countdownTitle").textContent = config.title;
+    document.getElementById("countdownMessage").textContent = message;
+    content.querySelector(".notif-icon").textContent = config.icon;
+
+    let remaining = Math.max(0, Number(seconds) || 0);
+
+    number.textContent = remaining;
+    progress.style.transition = "none";
+    progress.style.width = "100%";
+
+    notif.style.display = "flex";
+
+    if (remaining === 0) {
+        closeCountdownError();
+        return;
+    }
+
+    requestAnimationFrame(() => {
+        progress.style.transition = `width ${remaining}s linear`;
+        progress.style.width = "0%";
+    });
+
+    countdownTimer = setInterval(() => {
+        remaining--;
+
+        number.textContent = remaining;
+
+        if (remaining <= 0) {
+            closeCountdownError();
+        }
+
+    }, 1000);
+}
+
+function closeCountdownError() {
+    clearInterval(countdownTimer);
+    countdownTimer = null;
+
+    document.getElementById("countdownnotif").style.display = "none";
+}
+</script>
+
+
+{% if show_notif %}
+<script>
+    showCountdownError(
+        "{{ text_message|escapejs }}",
+        5,
+        "{{ alert_type|default:'notif'|escapejs }}"
+    );
+</script>
+{% endif %}

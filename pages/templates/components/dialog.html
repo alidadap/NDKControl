@@ -1,0 +1,196 @@
+
+<style>
+.dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 7, 18, .78);
+    backdrop-filter: blur(8px);
+}
+
+.dialog-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 30px;
+    text-align: center;
+    background: #15182B;
+    border: 1px solid #343750;
+    border-radius: 18px;
+    box-shadow: 0 25px 80px #0008;
+    animation: dialogShow .25s ease;
+}
+
+@keyframes dialogShow {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.alert-tag {
+    display: inline-block;
+    padding: 6px 13px;
+    margin-bottom: 22px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.dialog-box[data-type="error"] { --alert-color: #EF4444; }
+.dialog-box[data-type="success"] { --alert-color: #22C55E; }
+.dialog-box[data-type="warning"] { --alert-color: #F59E0B; }
+.dialog-box[data-type="info"] { --alert-color: #3B82F6; }
+.dialog-box[data-type="question"] { --alert-color: #A78BFA; }
+
+.dialog-box[data-type] {
+    border-color: color-mix(in srgb, var(--alert-color) 40%, transparent);
+}
+
+.dialog-box[data-type] .alert-tag {
+    color: var(--alert-color);
+    background: color-mix(in srgb, var(--alert-color) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--alert-color) 35%, transparent);
+}
+
+.dialog-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.dialog-box[data-type] .dialog-icon {
+    color: var(--alert-color);
+    border-color: var(--alert-color);
+    background: color-mix(in srgb, var(--alert-color) 12%, transparent);
+}
+
+.dialog-box h3 {
+    margin: 0 0 12px;
+    color: #F8FAFC;
+    font-size: 22px;
+}
+
+.dialog-box p {
+    margin: 0;
+    color: #A5A9BD;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.dialog-btn {
+    width: 100%;
+    height: 45px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.dialog-box[data-type] .dialog-btn {
+    background: var(--alert-color);
+}
+
+.dialog-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+</style>
+
+<div class="dialog-overlay" id="dialogBox">
+    <div class="dialog-box"
+         id="dialogContent"
+         data-type="dialog">
+
+        <span class="alert-tag" id="dialogTag"></span>
+
+        <div class="dialog-icon" id="dialogIcon">!</div>
+
+        <h3 id="dialogTitle"></h3>
+
+        <p id="dialogMessage"></p>
+
+        <button type="button"
+                class="dialog-btn"
+                onclick="closedialog()">
+            OK
+        </button>
+    </div>
+</div>
+
+<script>
+const alertTypes = {
+    error: {
+        tag: "ERROR",
+        title: "Error",
+        icon: "!"
+    },
+    success: {
+        tag: "SUCCESS",
+        title: "Success",
+        icon: "✓"
+    },
+    warning: {
+        tag: "WARNING",
+        title: "Warning",
+        icon: "⚠"
+    },
+    info: {
+        tag: "INFO",
+        title: "Information",
+        icon: "i"
+    },
+    question: {
+        tag: "QUESTION",
+        title: "Question",
+        icon: "?"
+    }
+};
+
+function showDialog(message, type = "error") {
+    const config = alertTypes[type] || alertTypes.dialog;
+    const content = document.getElementById("dialogContent");
+
+    content.dataset.type = alertTypes[type] ? type : "error";
+
+    document.getElementById("dialogTag").textContent = config.tag;
+    document.getElementById("dialogTitle").textContent = config.title;
+    document.getElementById("dialogIcon").textContent = config.icon;
+    document.getElementById("dialogMessage").textContent = message;
+
+    document.getElementById("dialogBox").style.display = "flex";
+}
+
+function closeDialog() {
+    document.getElementById("dialogBox").style.display = "none";
+}
+</script>
+
+{% if show_dialog %}
+<script>
+    showDialog(
+        "{{ text_message|default:''|escapejs }}",
+        "{{ alert_type|default:'error'|escapejs }}"
+    );
+</script>
+{% endif %}
